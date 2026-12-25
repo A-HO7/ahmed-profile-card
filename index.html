@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmed HossamEldin — Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F3F7F5;
+      --card: #FFFFFF;
+      --text: #0E1B2C;
+      --muted: #4A5B6E;
+      --accent: #1F6B4A;
+      --accent-2: #9A5B00;
+      --border: #CBD9D3;
+      --button-text: #FFFFFF;
+      --shadow: 0 24px 70px color-mix(in srgb, var(--text) 12%, transparent);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0B1623;
+      --card: #12233A;
+      --text: #E8EEF5;
+      --muted: #9FB1C5;
+      --accent: #4CC38A;
+      --accent-2: #F2B84B;
+      --border: #2A4566;
+      --button-text: #0B1623;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 28px; display: grid; place-items: center;
+      background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .45s ease, color .45s ease;
+    }
+    .profile-card {
+      position: relative; width: min(100%, 520px); padding: 44px;
+      border: 1px solid var(--border); border-radius: 24px; background: var(--card);
+      box-shadow: var(--shadow); text-align: center;
+      animation: card-enter .75s cubic-bezier(.2,.75,.25,1) both;
+      transition: background-color .45s ease, border-color .45s ease, box-shadow .45s ease;
+    }
+    .theme-toggle {
+      position: absolute; top: 18px; right: 18px; min-height: 42px; padding: 0 14px;
+      border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: var(--button-text);
+      font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: background-color .45s ease, border-color .45s ease, color .45s ease, transform .2s, filter .2s;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 4px; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .action-button { min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: var(--button-text); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color .45s ease, border-color .45s ease, color .45s ease, transform .2s; }
+    .action-button:hover { transform: translateY(-1px); }
+    .copy-status { min-height: 1.4em; margin: 10px 0 0; color: var(--accent); font-size: 13px; font-weight: 650; }
+    .github-section { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border); text-align: left; transition: border-color .45s ease; }
+    .github-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .github-heading h2 { margin: 0; }
+    .github-count { color: var(--muted); font-size: 13px; transition: color .45s ease; }
+    .github-count strong { color: var(--accent); font-size: 16px; transition: color .45s ease; }
+    .github-state { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; transition: color .45s ease; }
+    .repo-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .repo-list a { color: var(--accent); font-size: 14px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; transition: color .45s ease; }
+    .repo-list a:hover { color: var(--accent-2); }
+    .avatar {
+      width: 104px; height: 104px; margin: 8px auto 24px; display: grid; place-items: center;
+      border: 2px solid var(--accent); border-radius: 50%; background: var(--bg); color: var(--accent);
+      font-size: 32px; font-weight: 750; letter-spacing: -2px;
+      transition: background-color .45s ease, border-color .45s ease, color .45s ease;
+    }
+    .eyebrow { margin: 0 0 8px; color: var(--accent-2); font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; transition: color .45s ease; }
+    h1 { margin: 0; font-size: clamp(27px, 7vw, 34px); letter-spacing: -.04em; }
+    .role { min-height: 1.5em; margin: 10px 0 0; color: var(--muted); font-size: 16px; transition: color .45s ease; }
+    .role::after { content: ""; display: inline-block; height: 1em; margin-left: 3px; border-right: 2px solid var(--accent); vertical-align: -2px; animation: cursor-blink .8s steps(2, start) infinite; }
+    .bio { max-width: 350px; margin: 18px auto 0; color: var(--muted); font-size: 15px; line-height: 1.65; transition: color .45s ease; }
+    .divider { height: 1px; margin: 28px 0 24px; background: var(--border); transition: background-color .45s ease; }
+    h2 { margin: 0 0 16px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+    .skills { display: grid; gap: 12px; text-align: left; }
+    .skill { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; color: var(--text); font-size: 14px; font-weight: 650; opacity: 0; animation: skill-enter .5s ease both; }
+    .skill:nth-child(1) { animation-delay: .45s; }
+    .skill:nth-child(2) { animation-delay: .62s; }
+    .skill:nth-child(3) { animation-delay: .79s; }
+    .skill-name { grid-column: 1; }
+    .skill-percent { grid-column: 2; color: var(--accent-2); font-size: 13px; font-variant-numeric: tabular-nums; transition: color .45s ease; }
+    .skill-track { grid-column: 1 / -1; height: 8px; overflow: hidden; border-radius: 999px; background: var(--border); transition: background-color .45s ease; }
+    .skill-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 72%, var(--card))); transition: width .9s cubic-bezier(.2,.75,.25,1), background .45s ease; }
+    @keyframes card-enter { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes skill-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes cursor-blink { to { visibility: hidden; } }
+    @media (max-width: 480px) {
+      body { padding: 16px; }
+      .profile-card { padding: 40px 24px 30px; border-radius: 20px; }
+      .avatar { width: 92px; height: 92px; font-size: 29px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+      .skill { opacity: 1; }
+      .skill-fill { transition: none; }
+      .role::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">Dark mode</button>
+    <div class="avatar" aria-hidden="true">AH</div>
+    <p class="eyebrow">Personal profile</p>
+    <h1 id="profile-name">Ahmed HossamEldin</h1>
+    <p class="role" id="role-text" aria-label="Full Stack Software Engineer"></p>
+    <p class="bio">Recent engineering graduate building full stack web apps, API integrations and prototypes.</p>
+    <div class="divider"></div>
+    <h2>Technical skills</h2>
+    <div class="skills" aria-label="Technical skills">
+      <div class="skill"><span class="skill-name">React</span><span class="skill-percent" aria-label="0 percent">0%</span><div class="skill-track" role="progressbar" aria-label="React proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="skill-fill"></div></div></div>
+      <div class="skill"><span class="skill-name">Node.js</span><span class="skill-percent" aria-label="0 percent">0%</span><div class="skill-track" role="progressbar" aria-label="Node.js proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="skill-fill"></div></div></div>
+      <div class="skill"><span class="skill-name">REST APIs and integrations</span><span class="skill-percent" aria-label="0 percent">0%</span><div class="skill-track" role="progressbar" aria-label="REST APIs and integrations proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="skill-fill"></div></div></div>
+    </div>
+    <div class="actions">
+      <button class="action-button" id="copy-email" type="button">Copy email</button>
+      <a class="action-button" href="cv.pdf" download>Download CV</a>
+    </div>
+    <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    <section class="github-section" aria-labelledby="github-title">
+      <div class="github-heading">
+        <h2 id="github-title">GitHub</h2>
+        <span class="github-count" id="github-count" hidden><strong id="repo-count">0</strong> public repos</span>
+      </div>
+      <p class="github-state" id="github-state" role="status" aria-live="polite">Loading GitHub profile and repositories…</p>
+      <ul class="repo-list" id="repo-list" aria-label="Recently updated repositories"></ul>
+    </section>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const roleElement = document.getElementById('role-text');
+    const skillLevels = [
+      { name: 'React', percentage: 88 },
+      { name: 'Node.js', percentage: 82 },
+      { name: 'REST APIs and integrations', percentage: 78 }
+    ];
+    const roleText = 'Full Stack Software Engineer';
+    const emailAddress = 'hossamahmedelsherbiny9@gmail.com';
+    const copyEmailButton = document.getElementById('copy-email');
+    const copyStatus = document.getElementById('copy-status');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const githubState = document.getElementById('github-state');
+    const githubCount = document.getElementById('github-count');
+    const repoCount = document.getElementById('repo-count');
+    const repoList = document.getElementById('repo-list');
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch (error) { /* Storage may be unavailable in private contexts. */ }
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === 'dark';
+      toggle.textContent = dark ? 'Light mode' : 'Dark mode';
+      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+    toggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+      try { localStorage.setItem('profile-theme', nextTheme); } catch (error) { /* The current page theme still changes. */ }
+    });
+
+    copyEmailButton.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(emailAddress);
+        } else {
+          const temporaryInput = document.createElement('textarea');
+          temporaryInput.value = emailAddress;
+          temporaryInput.setAttribute('readonly', '');
+          temporaryInput.style.position = 'fixed';
+          temporaryInput.style.opacity = '0';
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand('copy');
+          temporaryInput.remove();
+          if (!copied) throw new Error('Clipboard copy failed');
+        }
+        copyStatus.textContent = 'Copied!';
+        window.setTimeout(() => { copyStatus.textContent = ''; }, 2000);
+      } catch (error) {
+        copyStatus.textContent = 'Could not copy automatically. Email: ' + emailAddress;
+      }
+    });
+
+    async function loadGitHub() {
+      const profileUrl = 'https://api.github.com/users/A-HO7';
+      const reposUrl = 'https://api.github.com/users/A-HO7/repos?sort=updated&per_page=3';
+      try {
+        const [profileResponse, reposResponse] = await Promise.all([
+          fetch(profileUrl, { headers: { Accept: 'application/vnd.github+json' } }),
+          fetch(reposUrl, { headers: { Accept: 'application/vnd.github+json' } })
+        ]);
+        const responses = [profileResponse, reposResponse];
+        const limited = responses.some(response =>
+          response.status === 403 || response.status === 429 ||
+          (response.headers.get('x-ratelimit-remaining') === '0')
+        );
+        if (limited) throw new Error('rate-limit');
+        if (responses.some(response => !response.ok)) throw new Error('request-failed');
+
+        const [profile, repos] = await Promise.all([profileResponse.json(), reposResponse.json()]);
+        if (!Number.isFinite(profile.public_repos) || !Array.isArray(repos)) throw new Error('invalid-response');
+        repoCount.textContent = profile.public_repos;
+        githubCount.hidden = false;
+        repoList.replaceChildren();
+        repos.slice(0, 3).forEach(repo => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = repo.html_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = repo.name;
+          item.appendChild(link);
+          repoList.appendChild(item);
+        });
+        githubState.textContent = repos.length ? '' : 'No public repositories found yet.';
+        githubState.hidden = repos.length > 0;
+      } catch (error) {
+        githubCount.hidden = true;
+        repoList.replaceChildren();
+        githubState.hidden = false;
+        githubState.textContent = error.message === 'rate-limit'
+          ? 'GitHub is temporarily limiting profile requests. Please try again in a little while.'
+          : 'GitHub details could not be loaded right now. Please try again later.';
+      }
+    }
+    loadGitHub();
+
+    document.querySelectorAll('.skill').forEach((skill, index) => {
+      const level = skillLevels[index];
+      const percentLabel = skill.querySelector('.skill-percent');
+      const progressBar = skill.querySelector('.skill-track');
+      const fill = skill.querySelector('.skill-fill');
+      percentLabel.textContent = `${level.percentage}%`;
+      percentLabel.setAttribute('aria-label', `${level.percentage} percent`);
+      progressBar.setAttribute('aria-valuenow', level.percentage);
+      window.setTimeout(() => { fill.style.width = `${level.percentage}%`; }, motionPreference.matches ? 0 : 850 + index * 170);
+    });
+
+    if (motionPreference.matches) {
+      roleElement.textContent = roleText;
+    } else {
+      let index = 0;
+      const typeNextCharacter = () => {
+        if (motionPreference.matches) {
+          roleElement.textContent = roleText;
+          return;
+        }
+        roleElement.textContent = roleText.slice(0, ++index);
+        if (index < roleText.length) window.setTimeout(typeNextCharacter, 55);
+      };
+      window.setTimeout(typeNextCharacter, 350);
+      motionPreference.addEventListener('change', event => {
+        if (event.matches) roleElement.textContent = roleText;
+      });
+    }
+  </script>
+</body>
+</html>
